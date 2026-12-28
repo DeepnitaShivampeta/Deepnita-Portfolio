@@ -52,10 +52,10 @@
   --door-4: #a87620;
   --brass: #c9a35a;
 
-  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
-  --edge: max(2rem, calc((100vw - 1220px) / 2));
+  --edge: max(2rem, calc((100vw - 68rem) / 2));
 
-  font: 400 1.125rem/1.5 'Anek Telugu', system-ui, sans-serif;
+  /* Everything grows together on large monitors. */
+  font: 400 clamp(18px, 1.05vw, 27px) / 1.5 'Anek Telugu', system-ui, sans-serif;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -145,7 +145,7 @@ img {
 @media (max-width: 760px) {
   :root {
     --edge: 1.25rem;
-    font-size: 1.0625rem;
+    font-size: 17px;
   }
 }
 

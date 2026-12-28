@@ -2,7 +2,7 @@
 
 Live at https://deepnitashivampeta.github.io/Deepnita-Portfolio/
 
-Built with React and Vite. The koi pond and the galaxy are drawn on HTML canvas.
+Built with React, Vite and Motion (Framer Motion). The koi pond and the galaxy are drawn on HTML canvas.
 
 ```
 npm install

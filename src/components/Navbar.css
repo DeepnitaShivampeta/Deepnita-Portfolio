@@ -89,3 +89,13 @@
     font-size: 1.2rem;
   }
 }
+
+.theme-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.navbar-toggle svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}

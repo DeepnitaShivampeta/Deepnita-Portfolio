@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import './ParticipationSection.css'
 
 const EVENTS = [
@@ -37,14 +38,20 @@ function ParticipationSection() {
       <h2>Hackathons</h2>
       <ul>
         {EVENTS.map((ev) => (
-          <li key={ev.name}>
+          <motion.li
+            key={ev.name}
+            initial={{ y: 44 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true }}
+            transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+          >
             <p>{ev.date}</p>
             <div>
               <h3>{ev.name}</h3>
               <p>{ev.place}</p>
             </div>
             <p>{ev.description}</p>
-          </li>
+          </motion.li>
         ))}
       </ul>
     </section>

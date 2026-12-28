@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { MotionConfig } from 'motion/react'
 import './App.css'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -40,7 +41,7 @@ function App() {
   }
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -57,7 +58,7 @@ function App() {
         <ParticipationSection />
         <Contact onOpenDoor={setActiveDoor} />
       </main>
-    </>
+    </MotionConfig>
   )
 }
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import './TimelineSection.css'
 
 const LEADERSHIP_MILESTONES = [
@@ -52,7 +53,21 @@ function TimelineSection() {
       <div className="timeline-side">
         <h2>Leading at college</h2>
         <p className="timeline-year" aria-hidden="true">
-          <span key={year}>{year}</span>
+          {[...year].map((digit, i) => (
+            <span key={i}>
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.b
+                  key={digit}
+                  initial={{ y: '100%' }}
+                  animate={{ y: '0%' }}
+                  exit={{ y: '-100%' }}
+                  transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+                >
+                  {digit}
+                </motion.b>
+              </AnimatePresence>
+            </span>
+          ))}
         </p>
       </div>
 

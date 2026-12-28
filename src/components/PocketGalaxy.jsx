@@ -138,7 +138,9 @@ function PocketGalaxy({ theme = 'light' }) {
     const resize = () => {
       width = canvas.clientWidth
       height = canvas.clientHeight
-      centre = width > 960 ? 0.76 : 0.6
+      // Turn around the portrait, wherever the layout puts it.
+      const photo = document.querySelector('.hero-portrait')?.getBoundingClientRect()
+      centre = photo ? (photo.left + photo.width / 2) / Math.max(1, width) : 0.5
       dpr = Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)

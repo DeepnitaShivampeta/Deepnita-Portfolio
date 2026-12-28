@@ -12,7 +12,6 @@
 }
 
 .timeline-year {
-  overflow: hidden;
   margin-top: 1rem;
   font-size: clamp(8rem, 19vw, 17rem);
   font-weight: 800;
@@ -23,15 +22,15 @@
 }
 
 .timeline-year span {
-  display: block;
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
   padding-top: 0.08em;
-  animation: year-up 0.45s var(--ease);
 }
 
-@keyframes year-up {
-  from {
-    transform: translateY(60%);
-  }
+.timeline-year b {
+  display: block;
+  font-weight: inherit;
 }
 
 .timeline-track {
@@ -79,11 +78,5 @@
 
   .timeline-track li {
     padding: 1.6rem 0 2rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .timeline-year span {
-    animation: none;
   }
 }

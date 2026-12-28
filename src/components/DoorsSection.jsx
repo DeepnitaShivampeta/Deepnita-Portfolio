@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import KoiPond from './KoiPond'
 import './DoorsSection.css'
 
@@ -144,6 +145,12 @@ const SKILLS = [
   ],
 ]
 
+const DOOR = {
+  shut: { rotateY: 0 },
+  ajar: { rotateY: -64 },
+  open: { rotateY: -104 },
+}
+
 function Tabs({ label, items, value, onChange }) {
   return (
     <div className="room-tabs" role="group" aria-label={label}>
@@ -155,6 +162,12 @@ function Tabs({ label, items, value, onChange }) {
           onClick={() => onChange(item.id)}
         >
           {item.label}
+          {value === item.id && (
+            <motion.span
+              layoutId="room-tab-line"
+              transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+            />
+          )}
         </button>
       ))}
     </div>
@@ -206,8 +219,13 @@ function YearChart() {
             const h = (d.bulletins / 120) * (bottom - top)
             return (
               <g key={names[i]}>
-                <rect
+                <motion.rect
                   className={i > 5 && i < 10 ? 'is-monsoon' : ''}
+                  style={{ originY: 1 }}
+                  initial={{ scaleY: 0.05 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ type: 'spring', stiffness: 110, damping: 17, delay: i * 0.04 }}
                   x={left + i * step + step * 0.16}
                   y={bottom - h}
                   width={step * 0.68}
@@ -223,7 +241,13 @@ function YearChart() {
           <text className="alert-text" x={left + 4} y={y(0.28) - 8}>
             Flagged above 28%
           </text>
-          <polyline points={points.map((p) => p.join(',')).join(' ')} />
+          <motion.path
+            d={`M${points.map((p) => p.join(' ')).join('L')}`}
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.3, delay: 0.25, ease: 'easeInOut' }}
+          />
           {points.map(([px, py]) => (
             <circle key={px} cx={px} cy={py} r="5" />
           ))}
@@ -321,7 +345,17 @@ function ChurnRoom() {
       </p>
       <Tabs label="Screens from the app" items={CCPA_SHOTS} value={shotId} onChange={setShotId} />
       <figure className="room-shot">
-        <img src={asset(shot.file)} alt={`${shot.label} screen`} />
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.img
+            key={shot.id}
+            src={asset(shot.file)}
+            alt={`${shot.label} screen`}
+            initial={{ x: 40, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: -40, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          />
+        </AnimatePresence>
         <figcaption>{shot.caption}</figcaption>
       </figure>
       <Notes items={CHURN_NOTES} />
@@ -401,11 +435,24 @@ function DoorsSection({ activeDoor, onSelectDoor, theme }) {
           <button type="button" className="room-back" onClick={() => onSelectDoor(null)}>
             Back to the doors
           </button>
-          <h2>{door.title}</h2>
+          <motion.h2
+            key={activeDoor}
+            initial={{ x: -50 }}
+            animate={{ x: 0 }}
+            transition={{ type: 'spring', stiffness: 110, damping: 18 }}
+          >
+            {door.title}
+          </motion.h2>
         </header>
-        <div className="room-body" key={activeDoor}>
+        <motion.div
+          className="room-body"
+          key={activeDoor}
+          initial={{ y: 60 }}
+          animate={{ y: 0 }}
+          transition={{ type: 'spring', stiffness: 110, damping: 20 }}
+        >
           <Room theme={theme} />
-        </div>
+        </motion.div>
         <nav className="room-next" aria-label="Other doors">
           {DOORS.filter((d) => d.id !== activeDoor).map((d) => (
             <button
@@ -430,8 +477,12 @@ function DoorsSection({ activeDoor, onSelectDoor, theme }) {
       </div>
       <ul className="hall-doors">
         {DOORS.map((d) => (
-          <li key={d.id} className={opening === d.id ? 'is-opening' : ''}>
-            <button
+          <li key={d.id}>
+            <motion.button
+              initial="shut"
+              animate={opening === d.id ? 'open' : 'shut'}
+              whileHover={opening === d.id ? 'open' : 'ajar'}
+              whileFocus={opening === d.id ? 'open' : 'ajar'}
               type="button"
               className="door"
               onClick={() => enter(d.id)}
@@ -440,13 +491,18 @@ function DoorsSection({ activeDoor, onSelectDoor, theme }) {
               <span className={`door-inside inside-${d.id}`} aria-hidden="true">
                 {d.id === 'skills' && 'Python SQL Pandas Excel Power\u00a0BI FastAPI React'}
               </span>
-              <span className={`door-leaf paint-${d.id}`} aria-hidden="true">
+              <motion.span
+                className={`door-leaf paint-${d.id}`}
+                aria-hidden="true"
+                variants={DOOR}
+                transition={{ type: 'spring', stiffness: 90, damping: 15 }}
+              >
                 <span className="door-plate">{d.plaque}</span>
                 <span className="door-panel" />
                 <span className="door-panel" />
                 <span className="door-knob" />
-              </span>
-            </button>
+              </motion.span>
+            </motion.button>
             <p>{d.summary}</p>
           </li>
         ))}
