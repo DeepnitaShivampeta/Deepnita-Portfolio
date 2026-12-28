@@ -66,48 +66,42 @@ function createStarfield() {
   return stars
 }
 
+// Colours come from the portrait: leaves, the flowers on the dress, bark.
 function getPalette(isDark) {
   if (isDark) {
     return {
-      bg: '#0c090a',
-      bgFade: 'rgba(12, 9, 10, 0.24)',
-      coreGlowInner: 'rgba(255, 240, 206, 0.34)',
-      coreGlowMid: 'rgba(217, 123, 95, 0.14)',
-      coreGlowOuter: 'rgba(168, 123, 160, 0)',
-      wellGlow: 'rgba(223, 176, 89, 0.24)',
-      alphaScale: 0.92,
+      bg: '#151a16',
+      bgFade: 'rgba(21, 26, 22, 0.24)',
+      alphaScale: 0.85,
       colors: {
-        core: [255, 243, 214],
-        armA: [217, 123, 95],
-        armB: [176, 138, 196],
-        halo: [92, 178, 184],
+        core: [240, 240, 228],
+        armA: [160, 190, 132],
+        armB: [198, 158, 178],
+        halo: [150, 146, 132],
       },
     }
   }
 
   return {
-    bg: '#f6f1e7',
-    bgFade: 'rgba(246, 241, 231, 0.28)',
-    coreGlowInner: 'rgba(196, 146, 58, 0.18)',
-    coreGlowMid: 'rgba(184, 92, 66, 0.08)',
-    coreGlowOuter: 'rgba(184, 92, 66, 0)',
-    wellGlow: 'rgba(184, 92, 66, 0.16)',
-    alphaScale: 0.58,
+    bg: '#ffffff',
+    bgFade: 'rgba(255, 255, 255, 0.28)',
+    alphaScale: 0.6,
     colors: {
-      core: [26, 21, 18],
-      armA: [184, 92, 66],
-      armB: [34, 102, 107],
-      halo: [109, 71, 102],
+      core: [38, 48, 34],
+      armA: [84, 122, 58],
+      armB: [150, 98, 124],
+      halo: [134, 122, 104],
     },
   }
 }
 
-function PocketGalaxy({ theme = 'dark' }) {
+function PocketGalaxy({ theme = 'light' }) {
   const canvasRef = useRef(null)
   const themeRef = useRef(theme)
 
   useEffect(() => {
     themeRef.current = theme
+    window.dispatchEvent(new Event('resize'))
   }, [theme])
 
   useEffect(() => {
@@ -126,6 +120,7 @@ function PocketGalaxy({ theme = 'dark' }) {
     let height = 0
     let dpr = 1
     let rafId = null
+    let centre = 0.5
     let lastTime = performance.now()
     let spinAngle = 0
 
@@ -141,8 +136,9 @@ function PocketGalaxy({ theme = 'dark' }) {
     }
 
     const resize = () => {
-      width = window.innerWidth
-      height = window.innerHeight
+      width = canvas.clientWidth
+      height = canvas.clientHeight
+      centre = width > 960 ? 0.76 : 0.6
       dpr = Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
@@ -151,14 +147,13 @@ function PocketGalaxy({ theme = 'dark' }) {
       const palette = getPalette(themeRef.current === 'dark')
       ctx.fillStyle = palette.bg
       ctx.fillRect(0, 0, width, height)
+      if (reducedMotion) rafId = window.requestAnimationFrame(renderFrame)
     }
 
-    resize()
-    window.addEventListener('resize', resize)
-
     const handlePointerMove = (e) => {
-      const nx = (e.clientX / Math.max(1, width)) * 2 - 1
-      const ny = (e.clientY / Math.max(1, height)) * 2 - 1
+      const box = canvas.getBoundingClientRect()
+      const nx = ((e.clientX - box.left) / Math.max(1, width) - centre) * 2
+      const ny = ((e.clientY - box.top) / Math.max(1, height)) * 2 - 1
       pointer.nx = Math.max(-1, Math.min(1, nx))
       pointer.ny = Math.max(-1, Math.min(1, ny))
       pointer.targetTiltY = pointer.nx * 0.34
@@ -168,14 +163,7 @@ function PocketGalaxy({ theme = 'dark' }) {
     const handlePointerDown = (e) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return
       const target = e.target instanceof Element ? e.target : null
-      if (
-        target &&
-        target.closest(
-          'a, button, input, textarea, select, [role="tab"], .koi-pond-stage'
-        )
-      ) {
-        return
-      }
+      if (!target?.closest('.hero-section') || target.closest('a, button')) return
       handlePointerMove(e)
       pointer.down = true
     }
@@ -217,7 +205,7 @@ function PocketGalaxy({ theme = 'dark' }) {
         spinAngle += dt * (0.095 + pointer.pullStrength * 0.28)
       }
 
-      const cx = width * 0.5
+      const cx = width * centre
       const cy = height * 0.5
       const scale = Math.max(width, height) * 0.44
       const cosSpin = Math.cos(spinAngle)
@@ -227,27 +215,8 @@ function PocketGalaxy({ theme = 'dark' }) {
       const cosY = Math.cos(pointer.tiltY)
       const sinY = Math.sin(pointer.tiltY)
 
-      // Ambient galactic core glow
-      const glowRadius = scale * (0.66 + pointer.pullStrength * 0.15)
-      const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowRadius)
-      coreGrad.addColorStop(0, palette.coreGlowInner)
-      coreGrad.addColorStop(0.32, palette.coreGlowMid)
-      coreGrad.addColorStop(1, palette.coreGlowOuter)
-      ctx.fillStyle = coreGrad
-      ctx.fillRect(0, 0, width, height)
-
       const wellX = pointer.nx * 0.95
       const wellY = pointer.ny * 0.72
-
-      if (pointer.pullStrength > 0.06) {
-        const wx = cx + pointer.nx * width * 0.46
-        const wy = cy + pointer.ny * height * 0.42
-        const wGrad = ctx.createRadialGradient(wx, wy, 0, wx, wy, scale * 0.36)
-        wGrad.addColorStop(0, palette.wellGlow)
-        wGrad.addColorStop(1, 'rgba(0,0,0,0)')
-        ctx.fillStyle = wGrad
-        ctx.fillRect(0, 0, width, height)
-      }
 
       const timeSec = now * 0.001
       const invZBase = 2.65
@@ -317,9 +286,18 @@ function PocketGalaxy({ theme = 'dark' }) {
       }
     }
 
-    rafId = window.requestAnimationFrame(renderFrame)
+    resize()
+    window.addEventListener('resize', resize)
+
+    // Only draw while the opening is on screen.
+    const watcher = new IntersectionObserver(([entry]) => {
+      window.cancelAnimationFrame(rafId)
+      if (entry.isIntersecting) rafId = window.requestAnimationFrame(renderFrame)
+    })
+    watcher.observe(canvas)
 
     return () => {
+      watcher.disconnect()
       if (rafId !== null) window.cancelAnimationFrame(rafId)
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', handlePointerMove)

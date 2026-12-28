@@ -1,135 +1,63 @@
+/* Colours come from Deepnita's portrait: leaves, bark and the flowers on her
+   dress. The four doors keep their own paint in both themes. */
 :root,
 [data-theme='light'] {
-  /* Warm Silk */
-  --bg-primary: #f6f1e7;
-  --bg-secondary: #ede6d8;
-  --surface: #fbf8f2;
-  --surface-hover: #fffdf8;
-  --surface-inset: #e5ddd0;
-  --surface-glass: rgba(251, 248, 242, 0.76);
-  --navbar-bg: rgba(246, 241, 231, 0.82);
+  --page: #ffffff;
+  --surface: #f3f5f0;
+  --ink: #20261e;
+  --ink-soft: #525a4e;
+  --line: #d3d9cd;
+  --leaf: #3f6330;
+  --mauve: #8a5570;
 
-  --text-primary: #1a1512;
-  --text-secondary: #4a4038;
-  --text-muted: #7d7065;
-  --stone: #b8ac9e;
+  --wall: #cdd8cb;
+  --wall-shade: #bccab9;
+  --floor: #8f7a63;
+  --floor-line: #7f6b56;
+  --trim: #f7f8f4;
+  --trim-shade: #d8ddd3;
 
-  --accent: #b85c42;
-  --accent-contrast: #faf5ec;
-  --accent-teal: #22666b;
-  --accent-plum: #6d4766;
-  --accent-gold: #c4923a;
-  --accent-secondary: #c4923a;
-  --accent-secondary-ink: #1a1512;
-
-  --accent-tint: rgba(184, 92, 66, 0.11);
-  --teal-tint: rgba(34, 102, 107, 0.11);
-  --plum-tint: rgba(109, 71, 102, 0.11);
-  --gold-tint: rgba(196, 146, 58, 0.14);
-
-  --border-subtle: rgba(26, 21, 18, 0.12);
-  --border-strong: rgba(26, 21, 18, 0.25);
-  --border-accent: #b85c42;
-  --grid-line: rgba(26, 21, 18, 0.045);
-  --spotlight-color: rgba(184, 92, 66, 0.08);
-  --glass-highlight: rgba(255, 252, 245, 0.75);
-  --card-shadow: 0 22px 50px -24px rgba(26, 21, 18, 0.22);
-
-  --doors-stage-bg: #181311;
-  --doors-stage-surface: #221c19;
-  --doors-stage-border: rgba(245, 239, 230, 0.13);
-  --doors-stage-text: #f5efe6;
-  --doors-stage-muted: #a69a8d;
-
-  --status-done: #2e7055;
-  --status-progress: #c47a35;
-  --status-pending: #7d7065;
+  --deep: #2c4425;
+  --deep-soft: #c4d1ba;
 
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  /* Espresso Obsidian */
-  --bg-primary: #110e0d;
-  --bg-secondary: #181412;
-  --surface: #1e1917;
-  --surface-hover: #27211e;
-  --surface-inset: #0d0a09;
-  --surface-glass: rgba(30, 25, 23, 0.78);
-  --navbar-bg: rgba(17, 14, 13, 0.8);
+  --page: #151a16;
+  --surface: #1e251f;
+  --ink: #eef0e8;
+  --ink-soft: #b0b8aa;
+  --line: #354036;
+  --leaf: #a9c78c;
+  --mauve: #d3a5bb;
 
-  --text-primary: #f5efe6;
-  --text-secondary: #c7bdb2;
-  --text-muted: #8f8479;
-  --stone: #a89c90;
+  --wall: #2b362d;
+  --wall-shade: #242e26;
+  --floor: #3d3329;
+  --floor-line: #332a22;
+  --trim: #4b574d;
+  --trim-shade: #38433a;
 
-  --accent: #d97b5f;
-  --accent-contrast: #14100e;
-  --accent-teal: #45a2a8;
-  --accent-plum: #a87ba0;
-  --accent-gold: #dfb059;
-  --accent-secondary: #dfb059;
-  --accent-secondary-ink: #14100e;
-
-  --accent-tint: rgba(217, 123, 95, 0.13);
-  --teal-tint: rgba(69, 162, 168, 0.13);
-  --plum-tint: rgba(168, 123, 160, 0.14);
-  --gold-tint: rgba(223, 176, 89, 0.15);
-
-  --border-subtle: rgba(245, 239, 230, 0.11);
-  --border-strong: rgba(245, 239, 230, 0.24);
-  --border-accent: #d97b5f;
-  --grid-line: rgba(245, 239, 230, 0.04);
-  --spotlight-color: rgba(223, 176, 89, 0.075);
-  --glass-highlight: rgba(245, 239, 230, 0.08);
-  --card-shadow: 0 26px 60px -24px rgba(0, 0, 0, 0.65);
-
-  --doors-stage-bg: #0c0908;
-  --doors-stage-surface: #171210;
-  --doors-stage-border: rgba(245, 239, 230, 0.11);
-  --doors-stage-text: #f5efe6;
-  --doors-stage-muted: #9a8f83;
-
-  --status-done: #60b88f;
-  --status-progress: #dfb059;
-  --status-pending: #8f8479;
+  --deep: #1f2f1b;
+  --deep-soft: #b6c4ab;
 
   color-scheme: dark;
 }
 
 :root {
-  /* Jewel-toned door palette (shared across themes) */
-  --door-1: #a84a32;
-  --door-1-light: #c86448;
-  --door-1-dark: #6f2c1c;
-  --door-1-glow: rgba(217, 123, 95, 0.35);
+  --door-1: #a5452f;
+  --door-2: #1f5c62;
+  --door-3: #5d3a55;
+  --door-4: #a87620;
+  --brass: #c9a35a;
 
-  --door-2: #1d5a5f;
-  --door-2-light: #2d7a80;
-  --door-2-dark: #10373a;
-  --door-2-glow: rgba(69, 162, 168, 0.35);
+  --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --edge: max(2rem, calc((100vw - 1220px) / 2));
 
-  --door-3: #583654;
-  --door-3-light: #764c71;
-  --door-3-dark: #351e32;
-  --door-3-glow: rgba(168, 123, 160, 0.35);
-
-  --door-4: #a6772a;
-  --door-4-light: #c7953d;
-  --door-4-dark: #6b4b15;
-  --door-4-glow: rgba(223, 176, 89, 0.38);
-
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
-
-  --ease-atelier: cubic-bezier(0.16, 1, 0.3, 1);
-
-  font: 16px/1.6 var(--font-sans);
+  font: 400 1.125rem/1.5 'Anek Telugu', system-ui, sans-serif;
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 *,
@@ -140,123 +68,89 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 64px;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  background-color: var(--bg-primary);
-  color: var(--text-secondary);
+  background: var(--page);
+  color: var(--ink);
   overflow-x: hidden;
-  transition:
-    background-color 0.4s ease,
-    color 0.4s ease;
-}
-
-#root {
-  width: 100%;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
 }
 
 h1,
-h2 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: var(--text-primary);
-  transition: color 0.35s ease;
-}
-
+h2,
 h3,
 h4 {
-  font-family: var(--font-sans);
-  color: var(--text-primary);
-  transition: color 0.35s ease;
+  margin: 0;
+  color: inherit;
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: 0.95;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
 }
 
 p {
-  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mauve);
+  outline-offset: 3px;
 }
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
-/* Shared Atelier Section Index */
-.atelier-section-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.85rem;
-  margin-bottom: 2.25rem;
-  border-bottom: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.atelier-section-index {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-/* Shared Scroll-Reveal Primitives */
-.reveal {
-  opacity: 0;
-  will-change: transform, opacity;
-  transition:
-    opacity 0.75s var(--ease-atelier),
-    transform 0.75s var(--ease-atelier);
-  transition-delay: var(--delay, 0ms);
-}
-
-.reveal-up {
-  transform: translateY(24px);
-}
-
-.reveal-left {
-  transform: translateX(-24px);
-}
-
-.reveal-right {
-  transform: translateX(24px);
-}
-
-.reveal-scale {
-  transform: translateY(18px) scale(0.98);
-}
-
-.is-visible .reveal,
-.reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+@media (max-width: 760px) {
+  :root {
+    --edge: 1.25rem;
+    font-size: 1.0625rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  body,
-  h1,
-  h2,
-  h3,
-  h4 {
-    transition: none;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    will-change: auto;
   }
 }

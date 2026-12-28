@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import PocketGalaxy from './components/PocketGalaxy'
-import CursorEffects from './components/CursorEffects'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import DoorsSection from './components/DoorsSection'
@@ -10,7 +8,7 @@ import ParticipationSection from './components/ParticipationSection'
 import Contact from './components/Contact'
 
 function getInitialTheme() {
-  if (typeof window === 'undefined') return 'dark'
+  if (typeof window === 'undefined') return 'light'
   try {
     const saved = localStorage.getItem('portfolio-theme')
     if (saved === 'light' || saved === 'dark') {
@@ -20,7 +18,7 @@ function getInitialTheme() {
       ? 'dark'
       : 'light'
   } catch {
-    return 'dark'
+    return 'light'
   }
 }
 
@@ -43,16 +41,13 @@ function App() {
 
   return (
     <>
-      <PocketGalaxy theme={theme} />
-      <CursorEffects />
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}
-        activeDoor={activeDoor}
         onOpenDoor={setActiveDoor}
       />
-      <main style={{ position: 'relative', zIndex: 1 }}>
-        <Hero />
+      <main>
+        <Hero theme={theme} />
         <DoorsSection
           activeDoor={activeDoor}
           onSelectDoor={setActiveDoor}

@@ -2,20 +2,19 @@ import { useState } from 'react'
 import './Navbar.css'
 
 const NAV_ITEMS = [
-  { label: 'Home', href: '#hero', type: 'section', id: 'hero' },
-  { label: 'Outbreak ML', href: '#doors', type: 'door', doorId: 'outbreak' },
-  { label: 'Churn & Sales', href: '#doors', type: 'door', doorId: 'churn' },
-  { label: 'Tech Stack', href: '#doors', type: 'door', doorId: 'skills' },
-  { label: 'Leadership', href: '#leadership', type: 'section', id: 'leadership' },
-  { label: 'Participation', href: '#participation', type: 'section', id: 'participation' },
-  { label: 'Contact', href: '#contact', type: 'section', id: 'contact' },
+  { label: 'Outbreak project', href: '#doors', doorId: 'outbreak' },
+  { label: 'Churn project', href: '#doors', doorId: 'churn' },
+  { label: 'Skills', href: '#doors', doorId: 'skills' },
+  { label: 'Leadership', href: '#leadership' },
+  { label: 'Hackathons', href: '#participation' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 function SunIcon() {
   return (
     <svg
-      width="16"
-      height="16"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -40,8 +39,8 @@ function SunIcon() {
 function MoonIcon() {
   return (
     <svg
-      width="16"
-      height="16"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -59,8 +58,8 @@ function MenuIcon({ isOpen }) {
   if (isOpen) {
     return (
       <svg
-        width="17"
-        height="17"
+        width="24"
+        height="24"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -77,8 +76,8 @@ function MenuIcon({ isOpen }) {
 
   return (
     <svg
-      width="17"
-      height="17"
+      width="24"
+      height="24"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -94,12 +93,12 @@ function MenuIcon({ isOpen }) {
   )
 }
 
-function Navbar({ theme, onToggleTheme, activeDoor, onOpenDoor }) {
+function Navbar({ theme, onToggleTheme, onOpenDoor }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const handleNavClick = (event, item) => {
     setMenuOpen(false)
-    if (item.type === 'door') {
+    if (item.doorId) {
       event.preventDefault()
       onOpenDoor(item.doorId)
       const section = document.getElementById('doors')
@@ -117,31 +116,24 @@ function Navbar({ theme, onToggleTheme, activeDoor, onOpenDoor }) {
           className="navbar-brand"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="navbar-brand-mark" aria-hidden="true" />
-          <span className="navbar-brand-name">Deepnita Shivampeta</span>
+          Deepnita Shivampeta
         </a>
 
         <div className="navbar-right">
           <ul
             className={`navbar-links ${menuOpen ? 'navbar-links-open' : ''}`}
           >
-            {NAV_ITEMS.map((item) => {
-              const isDoorActive =
-                item.type === 'door' && activeDoor === item.doorId
-              return (
+            {NAV_ITEMS.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className={`navbar-link ${
-                      isDoorActive ? 'navbar-link-active' : ''
-                    }`}
+                    className="navbar-link"
                     onClick={(e) => handleNavClick(e, item)}
                   >
                     {item.label}
                   </a>
                 </li>
-              )
-            })}
+            ))}
           </ul>
 
           <button
