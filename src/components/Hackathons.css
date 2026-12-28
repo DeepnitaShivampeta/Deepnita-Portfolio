@@ -1,0 +1,211 @@
+.hackathons-section {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4.5rem 2rem 5rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.hackathons-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.hackathons-header {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 2.75rem;
+}
+
+.hackathons-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.hackathons-heading-em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hackathons-subtitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* Experimental 2x2 Architectural Archive Grid */
+.hackathons-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-subtle);
+}
+
+.hackathon-entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: 2rem 1.85rem;
+  background: var(--surface);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  transition:
+    opacity 0.7s var(--ease-atelier),
+    transform 0.7s var(--ease-atelier),
+    background-color 0.25s ease;
+}
+
+.hackathon-entry::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-atelier);
+}
+
+.hackathon-entry:hover {
+  background: var(--surface-hover);
+}
+
+.hackathon-entry:hover::before {
+  transform: scaleX(1);
+}
+
+.hackathon-entry-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.hackathon-code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.hackathon-type-tag {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hackathon-type-external {
+  background: var(--accent-tint);
+  border-color: var(--border-accent);
+  color: var(--accent);
+}
+
+.hackathon-type-internal {
+  background: var(--surface-inset);
+  color: var(--text-secondary);
+}
+
+.hackathon-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  transition: transform 0.3s var(--ease-atelier);
+}
+
+.hackathon-entry:hover .hackathon-title {
+  transform: translateX(4px);
+}
+
+.hackathon-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.hackathon-spec-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hackathon-spec-key {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.hackathon-spec-val {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+  .hackathons-section {
+    padding: 3.5rem 1.5rem 4rem;
+  }
+
+  .hackathons-header {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .hackathons-archive-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .hackathon-entry {
+    padding: 1.45rem 1.25rem;
+  }
+
+  .hackathon-specs {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hackathons-section,
+  .hackathon-entry,
+  .hackathon-entry::before,
+  .hackathon-title {
+    transition: none;
+  }
+}

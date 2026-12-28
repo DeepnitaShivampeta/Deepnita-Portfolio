@@ -1,0 +1,103 @@
+.koi-pond-card {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--doors-stage-border);
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.7);
+}
+
+.koi-pond-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--doors-stage-border);
+  background: rgba(12, 9, 8, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.koi-pond-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.koi-pond-title {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--doors-stage-text);
+}
+
+.koi-pond-sub {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--doors-stage-muted);
+}
+
+.koi-pond-mode-toggle {
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 239, 230, 0.24);
+  background: rgba(245, 239, 230, 0.08);
+  color: #f5efe6;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s var(--ease-atelier);
+}
+
+.koi-pond-mode-toggle:hover {
+  background: rgba(223, 176, 89, 0.22);
+  border-color: var(--accent-gold);
+  transform: translateY(-1px);
+}
+
+.koi-pond-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 46vw, 460px);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  overflow: hidden;
+}
+
+.koi-pond-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.koi-pond-hint {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(7, 24, 33, 0.56);
+  color: #f5efe6;
+  border: 1px solid rgba(245, 239, 230, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.koi-pond-card.is-day .koi-pond-hint {
+  background: rgba(251, 248, 242, 0.78);
+  color: #1a1512;
+  border-color: rgba(26, 21, 18, 0.14);
+}
