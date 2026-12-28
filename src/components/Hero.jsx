@@ -68,7 +68,7 @@ function Hero() {
           <div className="hero-visual">
             <div className="hero-portrait-card">
               <img
-                src="/portrait.jpg"
+                src={`${import.meta.env.BASE_URL}portrait.jpg`}
                 alt="Deepnita Shivampeta"
                 className="hero-portrait-img"
               />

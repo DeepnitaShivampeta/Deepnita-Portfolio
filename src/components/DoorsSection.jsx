@@ -178,28 +178,28 @@ const CCPA_SHOTS = [
   {
     id: 'rf',
     label: 'Random Forest Churn',
-    src: '/projects/ccpa-rf.jpg',
+    src: `${import.meta.env.BASE_URL}projects/ccpa-rf.jpg`,
     caption:
       'Random Forest Classification output showing 0.7828 live dashboard accuracy with per-customer churn flags (0 = retained, 1 = churn risk).',
   },
   {
     id: 'sarima',
     label: 'SARIMA Forecast',
-    src: '/projects/ccpa-sarima.jpg',
+    src: `${import.meta.env.BASE_URL}projects/ccpa-sarima.jpg`,
     caption:
       'Auto-tuned SARIMA time-series forecast curve (AIC 20069.5103) highlighting seasonal demand trajectory and numeric prediction ledger.',
   },
   {
     id: 'upload',
     label: 'ML Uploader',
-    src: '/projects/ccpa-upload.jpg',
+    src: `${import.meta.env.BASE_URL}projects/ccpa-upload.jpg`,
     caption:
       'Schema-agnostic drag-and-drop CSV/XLSX/XLS uploader (up to 50 MB) designed for dynamic, fast, and secure ML analysis.',
   },
   {
     id: 'login',
     label: 'Auth Portal',
-    src: '/projects/ccpa-login.jpg',
+    src: `${import.meta.env.BASE_URL}projects/ccpa-login.jpg`,
     caption:
       'Dedicated login and registration portal protecting user datasets and forecasting sessions.',
   },
