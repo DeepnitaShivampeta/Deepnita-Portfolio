@@ -1,229 +1,38 @@
 .participation-section {
-  width: 100%;
-  padding: 5.5rem 2rem;
-  background: rgba(246, 241, 231, 0.7);
-  transition: background-color 0.4s ease;
+  padding: 5rem var(--edge) 8rem;
 }
 
-[data-theme='dark'] .participation-section {
-  background: rgba(15, 12, 11, 0.56);
+.participation-section ul {
+  margin-top: 2.5rem;
 }
 
-.participation-container {
-  max-width: 1220px;
-  margin: 0 auto;
-}
-
-.participation-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.75rem 2.5rem;
-  margin-bottom: 2.75rem;
-}
-
-.participation-heading-block {
-  max-width: 38rem;
-}
-
-.participation-eyebrow {
-  display: inline-block;
-  margin-bottom: 0.7rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-teal);
-}
-
-.participation-heading {
-  margin: 0 0 0.65rem;
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 3.8vw, 3.15rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.06;
-  color: var(--text-primary);
-}
-
-.participation-subtitle {
-  margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.62;
-  color: var(--text-secondary);
-}
-
-/* Filter Pills */
-.participation-filters {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  padding: 0.3rem;
-  border-radius: 999px;
-  background: var(--surface-glass);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.participation-filter-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.participation-filter-btn:hover {
-  color: var(--text-primary);
-}
-
-.participation-filter-btn.is-active {
-  background: var(--text-primary);
-  color: var(--bg-primary);
-  font-weight: 600;
-}
-
-/* 2x2 Editorial Grid */
-.participation-grid {
+.participation-section li {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.35rem;
+  grid-template-columns: 11rem minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: baseline;
+  padding: 1.7rem 0 1.5rem;
+  border-top: 1px solid var(--line);
 }
 
-.participation-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding: 1.75rem 1.85rem;
-  border-radius: 20px;
-  background: var(--surface-glass);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition:
-    transform 0.3s var(--ease-atelier),
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+.participation-section li:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
-.participation-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--card-shadow);
-}
-
-.participation-card.scope-external:hover {
-  border-color: var(--accent-teal);
-}
-
-.participation-card.scope-internal:hover {
-  border-color: var(--accent-plum);
-}
-
-.participation-card-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-}
-
-.participation-code {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-}
-
-.participation-badge {
-  padding: 0.24rem 0.68rem;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.badge-external {
-  background: var(--teal-tint);
-  color: var(--accent-teal);
-  border: 1px solid rgba(34, 102, 107, 0.28);
-}
-
-[data-theme='dark'] .badge-external {
-  border-color: rgba(69, 162, 168, 0.35);
-}
-
-.badge-internal {
-  background: var(--plum-tint);
-  color: var(--accent-plum);
-  border: 1px solid rgba(109, 71, 102, 0.28);
-}
-
-[data-theme='dark'] .badge-internal {
-  border-color: rgba(168, 123, 160, 0.35);
-}
-
-.participation-card-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.18;
-  color: var(--text-primary);
-}
-
-.participation-card-desc {
-  margin: 0;
-  font-size: 0.93rem;
-  line-height: 1.62;
-  color: var(--text-secondary);
-  flex: 1;
-}
-
-.participation-meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem 1rem;
-  margin: 0.35rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.participation-meta dt {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 0.15rem;
-}
-
-.participation-meta dd {
-  margin: 0;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-primary);
+.participation-section h3 {
+  font-size: clamp(1.7rem, 2.9vw, 2.5rem);
 }
 
 @media (max-width: 820px) {
   .participation-section {
-    padding: 4rem 1.4rem;
+    padding: 3rem var(--edge) 5rem;
   }
 
-  .participation-grid {
-    grid-template-columns: 1fr;
+  .participation-section li {
+    display: block;
+  }
+
+  .participation-section li > * + * {
+    margin-top: 0.5rem;
   }
 }

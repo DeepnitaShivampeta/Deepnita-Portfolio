@@ -1,91 +1,63 @@
-import { useEffect, useState } from 'react'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import PocketGalaxy from './PocketGalaxy'
 import './Hero.css'
 
-const ROLES = [
-  'Data Analyst',
-  'Data Science Student',
-  'ML Systems Builder',
-  'Student HOD · HITAM',
-]
+const rise = (delay) => ({
+  initial: { y: 48 },
+  animate: { y: 0 },
+  transition: { type: 'spring', stiffness: 90, damping: 16, delay },
+})
 
-function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0)
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-    if (reducedMotion) return
-
-    const timer = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % ROLES.length)
-    }, 2800)
-
-    return () => window.clearInterval(timer)
-  }, [])
+function Hero({ theme }) {
+  const section = useRef(null)
+  const still = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: section,
+    offset: ['start start', 'end start'],
+  })
+  const drift = useTransform(scrollYProgress, [0, 1], ['0%', still ? '0%' : '-12%'])
 
   return (
-    <section id="hero" className="hero-section">
-      <div className="hero-container">
-        <div className="hero-grid">
-          <div className="hero-editorial">
-            <div className="hero-eyebrow">
-              <span className="hero-eyebrow-dot" aria-hidden="true" />
-              <span>Data Science &middot; HITAM &middot; Third Year</span>
-            </div>
-
-            <h1 className="hero-title">
-              <span className="hero-greeting">Hi, I&apos;m Deepnita.</span>
-              <span className="hero-role-line">
-                <span className="hero-role-prefix">I am a</span>
-                <span className="hero-role-pill" aria-live="polite">
-                  <span key={ROLES[roleIndex]} className="hero-role-text">
-                    {ROLES[roleIndex]}
-                  </span>
-                </span>
-              </span>
-            </h1>
-
-            <p className="hero-lead">
-              Turning complex datasets into clear models, geospatial maps, and
-              actionable insights &mdash; from epidemic surveillance to customer
-              churn forecasting.
-            </p>
-
-            <div className="hero-actions">
-              <a href="#doors" className="hero-btn hero-btn-primary">
-                <span>Open the doors</span>
-                <span className="hero-btn-arrow" aria-hidden="true">
-                  &darr;
-                </span>
-              </a>
-              <a href="#contact" className="hero-btn hero-btn-secondary">
-                Get in touch
-              </a>
-            </div>
-          </div>
-
-          <div className="hero-visual">
-            <div className="hero-portrait-card">
-              <img
-                src={`${import.meta.env.BASE_URL}portrait.jpg`}
-                alt="Deepnita Shivampeta"
-                className="hero-portrait-img"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-bottom-strip">
-          <span>AVAILABLE FOR INTERNSHIPS</span>
-          <span className="hero-bottom-hint">
-            Hold anywhere on the background to pull the galaxy
-          </span>
-          <a href="#doors" className="hero-scroll-link">
-            SCROLL TO EXPLORE &darr;
+    <section id="hero" ref={section} className="hero-section">
+      <PocketGalaxy theme={theme} />
+      <div className="hero-words">
+        <h1>
+          <motion.span {...rise(0)}>Hi, I’m</motion.span>{' '}
+          <motion.span {...rise(0.08)}>Deepnita.</motion.span>
+        </h1>
+        <p className="hero-lead">
+          I’m a third-year Data Science student at HITAM, Hyderabad. I like
+          taking messy data and working out what it says. So far that has meant
+          disease outbreaks across India, and why customers leave a shop.
+        </p>
+        <p className="hero-lead">
+          I’m looking for an internship in data analytics.
+        </p>
+        <div className="hero-actions">
+          <a href="#doors" className="hero-btn">
+            See my projects
           </a>
+          <a href="mailto:deepshivammm@gmail.com">Write to me</a>
         </div>
       </div>
+      <motion.div
+        className="hero-portrait"
+        initial={still ? false : { clipPath: 'inset(0% 0% 100% 0%)' }}
+        animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+        transition={{ duration: 0.9, ease: [0.2, 0.75, 0.25, 1] }}
+      >
+        <motion.img
+          src={`${import.meta.env.BASE_URL}portrait.jpg`}
+          width="472"
+          height="836"
+          alt="Deepnita Shivampeta"
+          style={{ y: drift }}
+        />
+      </motion.div>
+      <p className="hero-hint">
+        Press and hold the background to pull the stars.
+      </p>
     </section>
   )
 }

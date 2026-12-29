@@ -510,9 +510,8 @@ function KoiPond({ theme = 'dark' }) {
       <div className="koi-pond-header">
         <div className="koi-pond-meta">
           <span className="koi-pond-title">
-            {isNight ? 'KOI POND AT NIGHT' : 'KOI POND BY DAY'}
+            {isNight ? 'The pond at night' : 'The pond by day'}
           </span>
-          <span className="koi-pond-sub">Tap the water &middot; Motion</span>
         </div>
 
         <button
@@ -524,9 +523,9 @@ function KoiPond({ theme = 'dark' }) {
               return current === 'dark' ? 'light' : 'dark'
             })
           }
-          aria-label={isNight ? 'Preview Day Pond' : 'Preview Night Pond'}
+          aria-label={isNight ? 'Show the pond by day' : 'Show the pond at night'}
         >
-          <span>{isNight ? '☀ Day Pond' : '☾ Night Pond'}</span>
+          <span>{isNight ? 'Show it by day' : 'Show it at night'}</span>
         </button>
       </div>
 
@@ -538,7 +537,7 @@ function KoiPond({ theme = 'dark' }) {
       >
         <canvas ref={canvasRef} className="koi-pond-canvas" />
         <div className="koi-pond-hint" aria-hidden="true">
-          Tap the water to send ripples
+          Tap the water
         </div>
       </div>
     </div>
